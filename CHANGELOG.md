@@ -2,6 +2,39 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.2.3] - 2026-11-09
+
+### Added
+- The manifest declares its runtime requirement explicitly with
+  `dsh.engines.dsh: ">=0.2.1 <0.3.0"`. The plugin manager checks that range
+  before pnpm runs and refuses an installation that cannot work, so the failure
+  now names the plugin instead of surfacing as a peer warning.
+
+### Fixed
+- **Runs on DSH 0.2.2-rc.1.** Peer and dependency ranges were pinned to the
+  0.2.0 build the plugin was written against (`@deepseek-ai/cordis ~4.0.4`,
+  `@deepseek-ai/schemastery ~3.18.4`), which excluded the current runtime
+  (cordis `4.1.0`, schemastery `3.19.0`). Both are now ranged:
+  `@deepseek-ai/cordis` `>=4.0.1-rc.1 <5` and `@deepseek-ai/schemastery`
+  `>=3.18.1-rc.1 <4`, so the plugin loads on the current release and on older
+  0.2.x builds alike.
+- A rejected settings write is no longer silently lost. `configForms.set()`
+  and `.unset()` resolve to `false` when the Host refuses a write — a stale
+  revision, a read-only profile, or a namespace the Host does not serve — and
+  only throw for a transport failure. The plugin previously awaited them
+  inside `try`/`catch`, so a `false` result looked like success and the UI
+  reported "saved" while nothing was persisted. Every write site now routes
+  through helpers that turn `false` into a failure, and the enable toggle rolls
+  its own optimistic state back on rejection.
+- The "Background" row only registers while the Host actually serves the
+  `ui-background` namespace, via `ctx.configForms.whileServed([...])`. The row
+  is otherwise drawn from an inert form that can never persist a value, which
+  is what a profile missing the host entry would have shown.
+
+### Changed
+- The browser half declares `inject = ["slots", "locale", "configForms"]`,
+  dropping the unused `connection` and `remote` services.
+
 ## [0.2.2] - 2026-10-03
 
 ### Fixed

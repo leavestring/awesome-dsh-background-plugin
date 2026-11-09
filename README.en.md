@@ -9,7 +9,7 @@
 [简体中文](README.md) | **English**
 
 [![Listed on DSH Directory](https://dsh.directory/badges/listed.svg)](https://dsh.directory/plugins/leavestring/awesome-dsh-background-plugin)
-[![Release v0.2.2](https://img.shields.io/badge/release-v0.2.2-5B4CF0?style=flat-square)](https://github.com/leavestring/awesome-dsh-background-plugin/releases)
+[![Release v0.2.3](https://img.shields.io/badge/release-v0.2.3-5B4CF0?style=flat-square)](https://github.com/leavestring/awesome-dsh-background-plugin/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-0B7285?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
 [![DSH Desktop](https://img.shields.io/badge/DSH-Desktop-2F6FEB?style=flat-square)](cordis.patch.yml)
@@ -24,15 +24,15 @@ DSH plugins are **isolated per profile**: a plugin installed into `web` will **n
 
 | You are on | DSH version | Install this plugin | Target profile |
 |---|---|---|---|
-| **DSH Desktop** (Windows / macOS app) | `0.2.x` | **`0.2.2`** | `desktop` |
-| `dsh web` (new runtime) | `0.2.x` | `0.2.2` | `web` |
+| **DSH Desktop** (Windows / macOS app) | `0.2.x` | **`0.2.3`** | `desktop` |
+| `dsh web` (new runtime) | `0.2.x` | `0.2.3` | `web` |
 | `dsh web` (old runtime) | `0.1.x` | `0.1.9` | `web` |
 
 - **How to check your DSH version**: run `dsh --version` (on the desktop, use the CLI bundled with the app — see Option B below; it reports the same runtime version).
 - The desktop plugin manager also **enforces peer versions** and rolls back an install it deems incompatible, e.g.
   `Plugin awesome-dsh-background-plugin@0.1.9 is incompatible with dsh 0.2.0-rc.2`.
-  If you see that, you picked the wrong line — use `0.2.2`.
-- `0.2.x` (from `0.2.1` on) is a **port rewritten for 0.2.x** (host exports `Config` with `volatile()` fields; the browser half uses `ctx.configForms`). It is not backwards compatible with `0.1.x` — `0.1.x` users should stay on `v0.1.9` (see the Web section below).
+  If you see that, you picked the wrong line — use `0.2.3`.
+- `0.2.x` (from `0.2.1` on) is a **port rewritten for 0.2.x** (host exports `Config` with `volatile()` fields; the browser half uses `ctx.configForms`). It is not backwards compatible with `0.1.x` — `0.1.x` users should stay on `v0.1.9` (see the Web section below). `0.2.3` additionally supports the current `0.2.2-rc.1` runtime, while `0.2.2` is the last release for older `0.2.0` / `0.2.1` builds.
 
 ## Why this plugin?
 
@@ -90,7 +90,7 @@ The desktop app runs the `desktop` profile:
    | What to enter | Example |
    |---|---|
    | A local directory path | your cloned repo, e.g. `D:\code\awesome-dsh-background-plugin` |
-   | A tarball path | e.g. `D:\code\awesome-dsh-background-plugin\awesome-dsh-background-plugin-0.2.2.tgz` |
+   | A tarball path | e.g. `D:\code\awesome-dsh-background-plugin\awesome-dsh-background-plugin-0.2.3.tgz` |
    | A Git repository address | `https://github.com/leavestring/awesome-dsh-background-plugin` |
 
 4. Click **Install**.
@@ -120,7 +120,7 @@ The desktop app ships its own `dsh` CLI, so **you do not need** Node or pnpm ins
 For example:
 
 ```powershell
-& "E:\Deepseek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "D:\code\awesome-dsh-background-plugin\awesome-dsh-background-plugin-0.2.2.tgz"
+& "E:\Deepseek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "D:\code\awesome-dsh-background-plugin\awesome-dsh-background-plugin-0.2.3.tgz"
 ```
 
 Verify afterwards:
@@ -134,7 +134,7 @@ Verify afterwards:
 ```bash
 git clone https://github.com/leavestring/awesome-dsh-background-plugin.git
 cd awesome-dsh-background-plugin
-pnpm pack --pack-destination .          # produces awesome-dsh-background-plugin-0.2.2.tgz
+pnpm pack --pack-destination .          # produces awesome-dsh-background-plugin-0.2.3.tgz
 ```
 
 Then install the resulting `.tgz` with Option A or B.
@@ -150,7 +150,7 @@ Restart the desktop app (or click **Enable now**), then go to **Settings → Gen
 
 ```bash
 # DSH 0.2.x (new runtime)
-dsh plugin --profile web add ./awesome-dsh-background-plugin-0.2.2.tgz
+dsh plugin --profile web add ./awesome-dsh-background-plugin-0.2.3.tgz
 
 # DSH 0.1.x (old runtime) — use 0.1.9 and run the allowlist helper too
 dsh plugin --profile web add ./awesome-dsh-background-plugin-0.1.9.tgz
@@ -194,7 +194,7 @@ If you are talking to an agent inside the desktop app, paste this prompt:
 > Requirements:
 >
 > 1. Determine the running DSH version and the profile directory the desktop app actually uses.
-> 2. Match the lines: DSH `0.2.x` → plugin `0.2.2` into the `desktop` profile; DSH `0.1.x` → plugin `0.1.9` into the `web` profile plus the allowlist step.
+> 2. Match the lines: DSH `0.2.x` → plugin `0.2.3` into the `desktop` profile; DSH `0.1.x` → plugin `0.1.9` into the `web` profile plus the allowlist step.
 > 3. Clone the repo, `pnpm pack` if needed, and install into the target profile.
 > 4. Verify the plugin landed in **both** that profile's `dependencies` and its `dsh.profile.bundles`.
 > 5. `0.2.x` needs no allowlist — do **not** run `expose-namespace.mjs` there; `0.1.x` does.
@@ -219,10 +219,10 @@ pnpm pack --pack-destination .
 
 ```bash
 # Desktop (DSH 0.2.x)
-dsh plugin --profile desktop add ./awesome-dsh-background-plugin-0.2.2.tgz
+dsh plugin --profile desktop add ./awesome-dsh-background-plugin-0.2.3.tgz
 
 # Web (DSH 0.2.x)
-dsh plugin --profile web add ./awesome-dsh-background-plugin-0.2.2.tgz
+dsh plugin --profile web add ./awesome-dsh-background-plugin-0.2.3.tgz
 ```
 
 On the desktop, use the CLI bundled with the app (full path in Option B above).
@@ -251,7 +251,7 @@ Either way, go to **Settings → General → Background**.
 
 | Symptom | Fix |
 |---|---|
-| Desktop says `incompatible with dsh 0.2.x` | Wrong version line: `0.2.x` needs **0.2.2**, not 0.1.9 |
+| Desktop says `incompatible with dsh 0.2.x` | Wrong version line: `0.2.x` needs **0.2.3**, not 0.1.9 |
 | No "Background" row in the desktop Settings at all | ① the plugin went into another profile (desktop uses `desktop`); ② it was not enabled / the app was not restarted; ③ the version was rejected. Check Settings → Plugins |
 | Web (0.1.x): the toggle flips back to "disabled" after saving | Allowlist not applied: re-run `node scripts/expose-namespace.mjs` |
 | `pnpm not found` | Install pnpm: `npm install -g pnpm` (or `corepack enable`). Not needed for the in-app installer |
@@ -273,7 +273,8 @@ Either way, go to **Settings → General → Background**.
   - `0.2.x`: DSH serves one settings namespace **per profile entry**, so the entry id (`ui-background`) *is* the namespace. The plugin exports a `Config` schema whose fields are all marked `volatile()`, and opts out of the auto-generated settings page with `settings.configure({ auto: false })` (the background row is rendered by the plugin itself). Values persist with the profile's patch document.
   - `0.1.x` (v0.1.9): registers the namespace imperatively with `settingsNamespace()` + `ctx.settings.register()` from `@deepseek-ai/dsh-settings`, writing to `~/.dsh/settings.yaml`.
 - **Browser half** (`lib/client.js`)
-  - `0.2.x` uses `ctx.configForms.get("ui-background")` for the namespace's live snapshot and write queue; `0.1.x` uses `ctx.settingsScope.bind({ namespace })`. Both share the same `getSnapshot / subscribe / set / unset` semantics.
+  - `0.2.x` uses `ctx.configForms.get("ui-background")` for the namespace's live snapshot and write queue; `0.1.x` uses `ctx.settingsScope.bind({ namespace })`. Both share the same `getSnapshot / subscribe / unset` semantics, but **a failed write reports differently**: `configForms.set()` resolves to `false` when the Host refuses it (stale revision, read-only profile, namespace not served) and only throws on a transport failure. The plugin funnels every write through two internal helpers that turn `false` into a failure, so a rejected save is shown as such instead of being mistaken for success and dropped.
+  - The row registers through `ctx.configForms.whileServed(["ui-background"], …)`, so *Background* appears only while the Host actually serves that settings namespace — a profile missing the host entry shows no inert row that could never persist a value.
   - Registers the *Background* row in the `settings.general.item` slot, using the same persistence path as official settings.
 - **The background layer**: a `position: fixed; z-index: 0` layer (`#dsh-background-layer`) prepended to `<body>`, pinned to the very bottom of the page. While active:
   - `--dsw-alias-bg-base` is overridden to `transparent` so the conversation pane, details panel and layout frame reveal the background;
